@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: sv-dental-care
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ConnectionStrings__DentalDb
+        fromDatabase:
+          name: sv-dental-db
+          property: connectionString
+      - key: ADMIN_API_KEY
+        generateValue: true
+databases:
+  - name: sv-dental-db
+    databaseName: svdental
+    user: svdental_user
+    plan: free
+    region: singapore
+    postgresMajorVersion: 16
+    ipAllowList: []
