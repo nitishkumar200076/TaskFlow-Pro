@@ -27,7 +27,7 @@ using (var scope = app.Services.CreateScope())
             "Phone" character varying(30) NOT NULL,
             "Email" text NULL,
             "Service" text NOT NULL,
-            "PreferredDate" timestamp with time zone NULL,
+            "PreferredDate" timestamp without time zone NULL,
             "Message" text NULL,
             "Status" text NOT NULL,
             "CreatedAt" timestamp with time zone NOT NULL
