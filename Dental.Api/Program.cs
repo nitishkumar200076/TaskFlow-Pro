@@ -32,6 +32,10 @@ using (var scope = app.Services.CreateScope())
             "Status" text NOT NULL,
             "CreatedAt" timestamp with time zone NOT NULL
         );
+        ALTER TABLE dental."Appointments"
+            ALTER COLUMN "PreferredDate" TYPE timestamp with time zone
+            USING CASE WHEN "PreferredDate" IS NULL THEN NULL
+                       ELSE "PreferredDate" AT TIME ZONE 'UTC' END;
         CREATE INDEX IF NOT EXISTS "IX_Appointments_CreatedAt"
             ON dental."Appointments" ("CreatedAt");
         """);
